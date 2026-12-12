@@ -32,8 +32,8 @@ public sealed class AzureNotificationHubInstallationService : IAzureNotification
 
         NotificationHubClient client = await _notificationHubService.Get(cancellationToken).NoSync();
 
-        _logger.LogDebug("Creating or updating Azure Notification Hubs installation ({installationId})...",
-            installation.InstallationId);
+        if (_logger.IsEnabled(LogLevel.Debug))
+            _logger.LogDebug("Creating or updating Azure Notification Hubs installation ({installationId})...", installation.InstallationId);
 
         await client.CreateOrUpdateInstallationAsync(installation, cancellationToken).NoSync();
     }
