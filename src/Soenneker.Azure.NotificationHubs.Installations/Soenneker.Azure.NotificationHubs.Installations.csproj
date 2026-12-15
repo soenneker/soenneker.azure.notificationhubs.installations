@@ -46,8 +46,8 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Azure.NotificationHubs.Service" Version="11.0.136" />
-        <PackageReference Include="Soenneker.Extensions.Task" Version="11.0.149" />
+        <PackageReference Include="Soenneker.Azure.NotificationHubs.Service" Version="11.0.139" />
+        <PackageReference Include="Soenneker.Extensions.Task" Version="11.0.150" />
     </ItemGroup>
     <ItemGroup>
         <!-- Override the vulnerable transitive dependency. -->
