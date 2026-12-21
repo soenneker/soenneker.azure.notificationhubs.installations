@@ -33,7 +33,7 @@ public sealed class AzureNotificationHubInstallationService : IAzureNotification
         NotificationHubClient client = await _notificationHubService.Get(cancellationToken).NoSync();
 
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Creating or updating Azure Notification Hubs installation ({installationId})...", installation.InstallationId);
+            _logCreateOrUpdate(_logger, installation.InstallationId, null);
 
         await client.CreateOrUpdateInstallationAsync(installation, cancellationToken).NoSync();
     }
@@ -67,7 +67,7 @@ public sealed class AzureNotificationHubInstallationService : IAzureNotification
         NotificationHubClient client = await _notificationHubService.Get(cancellationToken).NoSync();
 
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Getting Azure Notification Hubs installation ({installationId})...", installationId);
+            _logGet(_logger, installationId, null);
 
         return await client.GetInstallationAsync(installationId, cancellationToken).NoSync();
     }
@@ -84,7 +84,7 @@ public sealed class AzureNotificationHubInstallationService : IAzureNotification
         NotificationHubClient client = await _notificationHubService.Get(cancellationToken).NoSync();
 
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Patching Azure Notification Hubs installation ({installationId})...", installationId);
+            _logPatch(_logger, installationId, null);
 
         await client.PatchInstallationAsync(installationId, operations, cancellationToken).NoSync();
     }
@@ -96,8 +96,24 @@ public sealed class AzureNotificationHubInstallationService : IAzureNotification
         NotificationHubClient client = await _notificationHubService.Get(cancellationToken).NoSync();
 
         if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Deleting Azure Notification Hubs installation ({installationId})...", installationId);
+            _logDelete(_logger, installationId, null);
 
         await client.DeleteInstallationAsync(installationId, cancellationToken).NoSync();
     }
+
+    private static readonly Action<ILogger, string?, Exception?> _logCreateOrUpdate =
+        LoggerMessage.Define<string?>(LogLevel.Debug, default, "Creating or updating Azure Notification Hubs installation ({installationId})...",
+            new LogDefineOptions { SkipEnabledCheck = true });
+
+    private static readonly Action<ILogger, string?, Exception?> _logGet =
+        LoggerMessage.Define<string?>(LogLevel.Debug, default, "Getting Azure Notification Hubs installation ({installationId})...",
+            new LogDefineOptions { SkipEnabledCheck = true });
+
+    private static readonly Action<ILogger, string?, Exception?> _logPatch =
+        LoggerMessage.Define<string?>(LogLevel.Debug, default, "Patching Azure Notification Hubs installation ({installationId})...",
+            new LogDefineOptions { SkipEnabledCheck = true });
+
+    private static readonly Action<ILogger, string?, Exception?> _logDelete =
+        LoggerMessage.Define<string?>(LogLevel.Debug, default, "Deleting Azure Notification Hubs installation ({installationId})...",
+            new LogDefineOptions { SkipEnabledCheck = true });
 }
